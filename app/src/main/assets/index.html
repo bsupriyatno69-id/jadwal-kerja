@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Supernova Shift" />
+  <!-- Tautkan file manifest.json jika di-host di GitHub Pages agar bisa diinstal full layar -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFFFF'/%3E%3Cpath d='M8 36A26 9-18 0 1 56 28' fill='none' stroke='%23E31E24' stroke-width='3.2' opacity='.55' transform='rotate(-18 32 32)'/%3E%3Ccircle cx='32' cy='32' r='15.5' fill='%23E31E24'/%3E%3Cellipse cx='26' cy='24' rx='6' ry='3.2' fill='%23FFFFFF' opacity='.35' transform='rotate(-25 26 24)'/%3E%3Cpath d='M56 28A26 9-18 0 1 8 36' fill='none' stroke='%23FFFFFF' stroke-width='6.5' stroke-linecap='round' transform='rotate(-18 32 32)'/%3E%3Cpath d='M56 28A26 9-18 0 1 8 36' fill='none' stroke='%23E31E24' stroke-width='3.4' stroke-linecap='round' transform='rotate(-18 32 32)'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFFFF'/%3E%3Cpath d='M8 36A26 9-18 0 1 56 28' fill='none' stroke='%23E31E24' stroke-width='3.2' opacity='.55' transform='rotate(-18 32 32)'/%3E%3Ccircle cx='32' cy='32' r='15.5' fill='%23E31E24'/%3E%3Cellipse cx='26' cy='24' rx='6' ry='3.2' fill='%23FFFFFF' opacity='.35' transform='rotate(-25 26 24)'/%3E%3Cpath d='M56 28A26 9-18 0 1 8 36' fill='none' stroke='%23FFFFFF' stroke-width='6.5' stroke-linecap='round' transform='rotate(-18 32 32)'/%3E%3Cpath d='M56 28A26 9-18 0 1 8 36' fill='none' stroke='%23E31E24' stroke-width='3.4' stroke-linecap='round' transform='rotate(-18 32 32)'/%3E%3C/svg%3E" />
+  <title>PT Supernova Group - Jadwal Shift Kerja</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0F172A;
+      --surface-2: #1E293B;
+      --border: #334155;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --brand-red: #E31E24;
+      --blue: #3B82F6;
+      --amber: #F59E0B;
+      --indigo: #6366F1;
+      --rose: #F43F5E;
+      --emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overscroll-behavior-y: contain;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-left: 1px solid #1E293B;
+      border-right: 1px solid #1E293B;
+    }
+
+    @media (max-width: 480px) {
+      .app-shell {
+        max-width: 100%;
+        border-left: none;
+        border-right: none;
+      }
+      .bottom-nav {
+        max-width: 100%;
+      }
+    }
+
+    /* Header / App Bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: #F87171;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .header-clock {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .clock-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 14px 14px 90px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Week Navigation */
+    .week-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-arrow:active {
+      background: #334155;
+    }
+
+    .week-center {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .week-range {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .week-cycle {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Filter Group Pills */
+    .group-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--brand-red);
+      border-color: var(--brand-red);
+      color: #FFFFFF;
+    }
+
+    /* Toggle Koreksi */
+    .correction-bar {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .correction-text {
+      font-size: 11px;
+      color: #FDE68A;
+      line-height: 1.35;
+    }
+
+    .toggle-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      background: transparent;
+      color: #FDE68A;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn.on {
+      background: #F59E0B;
+      color: #020617;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .summary-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .summary-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Watermark print : bsupriyatno */
+    .print-watermark {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #F8FAFC;
+      letter-spacing: 0.6px;
+      text-align: right;
+      margin: 2px 2px -2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .print-watermark strong {
+      color: #FACC15;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-left: 2px;
+    }
+
+    /* Day Cards */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .day-card.today {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+    }
+
+    .day-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .date-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .date-box.is-red {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #FDA4AF;
+    }
+
+    .date-num {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .date-mon {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .day-info {
+      min-width: 0;
+    }
+
+    .day-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .day-name.is-red {
+      color: #FDA4AF;
+    }
+
+    .today-tag {
+      font-size: 9px;
+      font-weight: 800;
+      background: var(--blue);
+      color: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .day-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .holiday-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #FDA4AF;
+      margin-top: 3px;
+    }
+
+    .day-note {
+      font-size: 10px;
+      color: #FCD34D;
+      margin-top: 3px;
+    }
+
+    /* Badges */
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .badge-sm {
+      font-size: 9.5px;
+      padding: 4px 7px;
+      border-radius: 7px;
+    }
+
+    .badge-s1 { background: rgba(59, 130, 246, 0.18); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-s2 { background: rgba(245, 158, 11, 0.18); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-s3 { background: rgba(99, 102, 241, 0.18); color: #C7D2FE; border: 1px solid rgba(99, 102, 241, 0.4); }
+    .badge-ls { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge-off { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-tbd { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    /* Table Semua Group */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 380px;
+    }
+
+    th, td {
+      padding: 9px 7px;
+      border-bottom: 1px solid #1E293B;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+
+    td.date-col {
+      text-align: left;
+      font-weight: 700;
+      white-space: nowrap;
+      padding-left: 10px;
+    }
+
+    td.is-red {
+      color: #FDA4AF;
+    }
+
+    /* Calendar Tab */
+    .cal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-weekdays .sun {
+      color: #FDA4AF;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-empty {
+      height: 48px;
+    }
+
+    .cal-cell {
+      position: relative;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0B1220;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .cal-cell.is-red .cal-day-num {
+      color: #FDA4AF;
+    }
+
+    .cal-cell.is-holiday {
+      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.1);
+    }
+
+    .cal-cell.is-today {
+      border-color: var(--blue);
+    }
+
+    .cal-cell.is-selected {
+      box-shadow: 0 0 0 2px #FFFFFF;
+    }
+
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .cal-code {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .cal-code.s1 { background: rgba(59, 130, 246, 0.25); color: #93C5FD; }
+    .cal-code.s2 { background: rgba(245, 158, 11, 0.25); color: #FCD34D; }
+    .cal-code.s3 { background: rgba(99, 102, 241, 0.25); color: #C7D2FE; }
+    .cal-code.ls { background: rgba(244, 63, 94, 0.25); color: #FDA4AF; }
+    .cal-code.off { background: rgba(16, 185, 129, 0.25); color: #6EE7B7; }
+    .cal-code.tbd { background: rgba(148, 163, 184, 0.2); color: #CBD5E1; }
+
+    .cal-holiday-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F43F5E;
+    }
+
+    .cal-note-dot {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3B82F6;
+    }
+
+    /* Detail Card */
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .detail-date-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .detail-holiday-box {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .detail-holiday-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #FDA4AF;
+      text-transform: uppercase;
+    }
+
+    .detail-holiday-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .detail-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0B1220;
+      border: 1px solid #1E293B;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .detail-group-name {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .detail-group-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* Holiday List */
+    .holiday-list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .holiday-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #0B1220;
+      border: 1px solid #1E293B;
+    }
+
+    .holiday-item-date {
+      color: #FDA4AF;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Kolom Note Lembur & Foto SPL */
+    .note-box {
+      background: #0B1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .note-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .note-saved-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      padding: 9px 10px;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .note-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-spl-upload {
+      flex: 1;
+      border: 1px dashed rgba(96, 165, 250, 0.55);
+      background: rgba(59, 130, 246, 0.12);
+      color: #93C5FD;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .btn-note-save {
+      border: none;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .spl-preview-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #020617;
+    }
+
+    .spl-preview-img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .spl-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      border: none;
+      background: rgba(239, 68, 68, 0.9);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .note-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* Info Tab */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-text {
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #CBD5E1;
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-wa:active {
+      background: #15803D;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: #FFFFFF;
+      background: rgba(227, 30, 36, 0.18);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1E293B;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    /* Modal Pratinjau Foto SPL */
+    .img-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .img-modal.show {
+      display: flex;
+    }
+
+    .img-modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .img-modal-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      border: 1px solid var(--border);
+      background: #1E293B;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="snPlanetHeader" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#FF5B5F" />
+                <stop offset="45%" stop-color="#E31E24" />
+                <stop offset="100%" stop-color="#8B0000" />
+              </radialGradient>
+              <linearGradient id="snRingHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF6B6F" />
+                <stop offset="50%" stop-color="#E31E24" />
+                <stop offset="100%" stop-color="#991B1B" />
+              </linearGradient>
+              <filter id="snGlowHeader" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#E31E24" flood-opacity="0.35" />
+              </filter>
+            </defs>
+            <path d="M 8 36 A 26 9 -18 0 1 56 28" fill="none" stroke="url(#snRingHeader)" stroke-width="3.2" opacity="0.55" transform="rotate(-18 32 32)" />
+            <circle cx="32" cy="32" r="15.5" fill="url(#snPlanetHeader)" filter="url(#snGlowHeader)" />
+            <ellipse cx="26" cy="24" rx="6" ry="3.2" fill="#FFFFFF" opacity="0.32" transform="rotate(-25 26 24)" />
+            <path d="M 56 28 A 26 9 -18 0 1 8 36" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" transform="rotate(-18 32 32)" />
+            <path d="M 56 28 A 26 9 -18 0 1 8 36" fill="none" stroke="url(#snRingHeader)" stroke-width="3.4" stroke-linecap="round" transform="rotate(-18 32 32)" />
+            <circle cx="51" cy="15" r="1.8" fill="#E31E24" opacity="0.85" />
+            <circle cx="14" cy="49" r="1.3" fill="#FF5B5F" opacity="0.7" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">PT Supernova Group</div>
+          <div class="brand-sub">Flexible Packaging</div>
+        </div>
+      </div>
+      <div class="header-clock">
+        <div id="live-clock" class="clock-time">00:00</div>
+        <div class="clock-label">Jadwal Shift</div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: JADWAL SAYA -->
+      <section id="tab-my" class="tab-panel active">
+        <div class="week-nav">
+          <button type="button" class="nav-arrow" id="btn-prev-week" aria-label="Minggu Sebelumnya">&lsaquo;</button>
+          <div class="week-center">
+            <div id="week-range-label" class="week-range">21 – 27 Des 2026</div>
+            <div id="week-cycle-label" class="week-cycle">Siklus 1 &bull; Minggu 1</div>
+          </div>
+          <button type="button" class="nav-arrow" id="btn-next-week" aria-label="Minggu Berikutnya">&rsaquo;</button>
+        </div>
+
+        <div class="group-pills" role="tablist" aria-label="Pilih Group">
+          <button type="button" class="pill-btn active" data-group="A">Group A</button>
+          <button type="button" class="pill-btn" data-group="B">Group B</button>
+          <button type="button" class="pill-btn" data-group="C">Group C</button>
+        </div>
+
+        <div id="correction-bar" class="correction-bar" style="display:none;">
+          <div class="correction-text">
+            <strong>Koreksi Shift 3:</strong> Jumat OFF, Sabtu &amp; Minggu Longshift (07:00–19:00).
+          </div>
+          <button type="button" id="btn-toggle-correction" class="toggle-btn">OFF</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div id="sum-work" class="summary-num">6</div>
+            <div class="summary-lbl">Hari Kerja</div>
+          </div>
+          <div class="summary-card">
+            <div id="sum-long" class="summary-num">2</div>
+            <div class="summary-lbl">Longshift</div>
+          </div>
+          <div class="summary-card">
+            <div id="sum-off" class="summary-num">1</div>
+            <div class="summary-lbl">Hari OFF</div>
+          </div>
+        </div>
+
+        <div class="print-watermark">print : <strong>bsupriyatno</strong></div>
+        <div id="schedule-list" class="schedule-list"></div>
+      </section>
+
+      <!-- TAB 2: SEMUA GROUP -->
+      <section id="tab-all" class="tab-panel">
+        <div class="week-nav">
+          <button type="button" class="nav-arrow" id="btn-all-prev-week" aria-label="Minggu Sebelumnya">&lsaquo;</button>
+          <div class="week-center">
+            <div id="all-week-range" class="week-range">21 – 27 Des 2026</div>
+            <div id="all-week-cycle" class="week-cycle">Siklus 1 &bull; Minggu 1</div>
+          </div>
+          <button type="button" class="nav-arrow" id="btn-all-next-week" aria-label="Minggu Berikutnya">&rsaquo;</button>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding-left:10px;">Tanggal</th>
+                  <th>Group A</th>
+                  <th>Group B</th>
+                  <th>Group C</th>
+                </tr>
+              </thead>
+              <tbody id="all-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KALENDER BULAN -->
+      <section id="tab-month" class="tab-panel">
+        <div class="week-nav">
+          <button type="button" class="nav-arrow" id="btn-prev-month" aria-label="Bulan Sebelumnya">&lsaquo;</button>
+          <div class="week-center">
+            <div id="month-title-label" class="week-range">Desember 2026</div>
+            <div class="week-cycle">Ketuk tanggal untuk Note &amp; Foto SPL</div>
+          </div>
+          <button type="button" class="nav-arrow" id="btn-next-month" aria-label="Bulan Berikutnya">&rsaquo;</button>
+        </div>
+
+        <div class="group-pills" id="month-group-pills">
+          <button type="button" class="pill-btn active" data-mgroup="A">Group A</button>
+          <button type="button" class="pill-btn" data-mgroup="B">Group B</button>
+          <button type="button" class="pill-btn" data-mgroup="C">Group C</button>
+        </div>
+
+        <div class="cal-card">
+          <div class="cal-weekdays">
+            <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div class="sun">Min</div>
+          </div>
+          <div id="calendar-grid" class="cal-grid"></div>
+        </div>
+
+        <div id="day-detail-card" class="detail-card"></div>
+
+        <div class="holiday-list-card">
+          <div class="section-title">Hari Libur Nasional Bulan Ini</div>
+          <div id="month-holiday-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: INFO & SALIN WA -->
+      <section id="tab-info" class="tab-panel">
+        <div class="info-card">
+          <div class="brand-wrap">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="snPlanetInfo" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#FF5B5F" />
+                    <stop offset="45%" stop-color="#E31E24" />
+                    <stop offset="100%" stop-color="#8B0000" />
+                  </radialGradient>
+                  <linearGradient id="snRingInfo" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF6B6F" />
+                    <stop offset="50%" stop-color="#E31E24" />
+                    <stop offset="100%" stop-color="#991B1B" />
+                  </linearGradient>
+                  <filter id="snGlowInfo" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#E31E24" flood-opacity="0.35" />
+                  </filter>
+                </defs>
+                <path d="M 8 36 A 26 9 -18 0 1 56 28" fill="none" stroke="url(#snRingInfo)" stroke-width="3.2" opacity="0.55" transform="rotate(-18 32 32)" />
+                <circle cx="32" cy="32" r="15.5" fill="url(#snPlanetInfo)" filter="url(#snGlowInfo)" />
+                <ellipse cx="26" cy="24" rx="6" ry="3.2" fill="#FFFFFF" opacity="0.32" transform="rotate(-25 26 24)" />
+                <path d="M 56 28 A 26 9 -18 0 1 8 36" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" transform="rotate(-18 32 32)" />
+                <path d="M 56 28 A 26 9 -18 0 1 8 36" fill="none" stroke="url(#snRingInfo)" stroke-width="3.4" stroke-linecap="round" transform="rotate(-18 32 32)" />
+                <circle cx="51" cy="15" r="1.8" fill="#E31E24" opacity="0.85" />
+                <circle cx="14" cy="49" r="1.3" fill="#FF5B5F" opacity="0.7" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">PT Supernova Group</div>
+              <div class="brand-sub">Flexible Packaging</div>
+            </div>
+          </div>
+          <p class="info-text">
+            Aplikasi jadwal shift kerja berulang otomatis setiap 3 minggu (<strong>Shift 1 &rarr; Shift 2 &rarr; Shift 3</strong>), dilengkapi kalender bulanan, penanda hari libur nasional, serta catatan lembur dan lampiran foto <strong>SPL</strong> yang tersimpan langsung di perangkat Anda.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="section-title">Keterangan Shift</div>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="badge badge-s1 badge-sm">Shift 1</span> 07:00 – 15:00</div>
+            <div class="legend-item"><span class="badge badge-s2 badge-sm">Shift 2</span> 15:00 – 23:00</div>
+            <div class="legend-item"><span class="badge badge-s3 badge-sm">Shift 3</span> 23:00 – 07:00</div>
+            <div class="legend-item"><span class="badge badge-ls badge-sm">Longshift</span> 12 Jam</div>
+            <div class="legend-item"><span class="badge badge-off badge-sm">OFF</span> Libur Shift</div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-copy-wa" class="btn-wa">Salin Jadwal ke WhatsApp</button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (4 Opsi) -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button type="button" class="nav-btn active" data-tab="my">
+        <span class="nav-ico">&#128197;</span>
+        <span>Jadwal</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="all">
+        <span class="nav-ico">&#128203;</span>
+        <span>Semua</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="month">
+        <span class="nav-ico">&#128198;</span>
+        <span>Bulan</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="info">
+        <span class="nav-ico">&#8505;&#65039;</span>
+        <span>Info</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-text">Berhasil</span>
+  </div>
+
+  <!-- Modal Pratinjau Foto SPL Layar Penuh -->
+  <div id="img-modal" class="img-modal" role="dialog" aria-label="Pratinjau Foto SPL">
+    <button type="button" class="img-modal-close" id="btn-close-modal">Tutup &times;</button>
+    <img id="img-modal-src" src="" alt="Foto Dokumen SPL" />
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var NOTES_STORAGE_KEY = 'supernova_shift_notes_v1';
+      var DAY_NAMES = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+      var MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      var MONTH_FULL = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      var HOLIDAYS = {
+        '2026-12-25': 'Hari Raya Natal',
+        '2027-01-01': 'Tahun Baru 2027 Masehi',
+        '2027-01-06': 'Isra Mikraj Nabi Muhammad SAW',
+        '2027-02-06': 'Tahun Baru Imlek 2578 Kongzili',
+        '2027-03-09': 'Hari Suci Nyepi Tahun Baru Saka 1949',
+        '2027-03-10': 'Hari Raya Idulfitri 1448 H',
+        '2027-03-11': 'Hari Raya Idulfitri 1448 H',
+        '2027-03-26': 'Wafat Yesus Kristus',
+        '2027-05-01': 'Hari Buruh Internasional',
+        '2027-05-06': 'Kenaikan Yesus Kristus',
+        '2027-05-17': 'Hari Raya Iduladha 1448 H',
+        '2027-05-20': 'Hari Raya Waisak 2571 BE',
+        '2027-06-01': 'Hari Lahir Pancasila',
+        '2027-06-07': 'Tahun Baru Islam 1449 H',
+        '2027-08-16': 'Maulid Nabi Muhammad SAW',
+        '2027-08-17': 'Hari Kemerdekaan RI',
+        '2027-12-25': 'Hari Raya Natal'
+      };
+
+      function loadNotes() {
+        try {
+          var raw = localStorage.getItem(NOTES_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      var state = {
+        activeTab: 'my',
+        selectedGroup: 'A',
+        correctionMode: false,
+        weekOffset: 0,
+        todayIso: '2026-12-23',
+        calYear: 2026,
+        calMonth: 11,
+        selectedDateIso: '2026-12-23',
+        notes: loadNotes()
+      };
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        var txt = document.getElementById('toast-text');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2300);
+      }
+
+      function persistNotes() {
+        try {
+          localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(state.notes || {}));
+          return true;
+        } catch (e) {
+          showToast('Memori penuh! Coba gunakan foto yang lebih kecil.');
+          return false;
+        }
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function toIsoDate(d) {
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      function parseIsoDate(iso) {
+        var parts = String(iso || '2026-12-23').split('-');
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      // Minggu dasar: Senin, 21 Desember 2026
+      var BASE_MONDAY = new Date(2026, 11, 21);
+
+      function getWeekOffsetForDate(d) {
+        var diffDays = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - BASE_MONDAY) / 86400000);
+        return Math.floor(diffDays / 7);
+      }
+
+      // Rotasi 3-minggu: A -> Shift 1, B -> Shift 2, C -> Shift 3 pada minggu dasar
+      function getRoleIndex(group, weekOffset) {
+        var baseMap = { A: 0, B: 1, C: 2 };
+        var raw = (baseMap[group] + weekOffset) % 3;
+        return raw < 0 ? raw + 3 : raw;
+      }
+
+      function getShiftByRoleAndDay(roleIdx, dayIdx) {
+        if (roleIdx === 0) {
+          if (dayIdx <= 3) return { type: 's1', label: 'Shift 1', time: '07:00 – 15:00' };
+          if (dayIdx === 4) return { type: 'ls', label: 'Longshift', time: '07:00 – 19:00' };
+          if (dayIdx === 5) return { type: 'off', label: 'OFF', time: 'Libur' };
+          return { type: 'ls', label: 'Longshift', time: '19:00 – 07:00' };
+        }
+        if (roleIdx === 1) {
+          if (dayIdx <= 3) return { type: 's2', label: 'Shift 2', time: '15:00 – 23:00' };
+          if (dayIdx === 4 || dayIdx === 5) return { type: 'ls', label: 'Longshift', time: '19:00 – 07:00' };
+          return { type: 'off', label: 'OFF', time: 'Libur' };
+        }
+        if (dayIdx <= 3) return { type: 's3', label: 'Shift 3', time: '23:00 – 07:00' };
+        if (state.correctionMode) {
+          if (dayIdx === 4) return { type: 'off', label: 'OFF', time: 'Libur' };
+          return { type: 'ls', label: 'Longshift', time: '07:00 – 19:00' };
+        }
+        if (dayIdx === 4) return { type: 'off', label: 'OFF', time: 'Libur', note: 'Bentrok: tertulis juga Longshift 07:00–19:00' };
+        if (dayIdx === 5) return { type: 'ls', label: 'Longshift', time: '07:00 – 19:00' };
+        return { type: 'tbd', label: 'TBD', time: 'Belum tercantum', note: 'Aktifkan Mode Koreksi di atas' };
+      }
+
+      function getShiftForDate(d, group) {
+        var dayIdx = (d.getDay() + 6) % 7;
+        var wOffset = getWeekOffsetForDate(d);
+        var roleIdx = getRoleIndex(group, wOffset);
+        return getShiftByRoleAndDay(roleIdx, dayIdx);
+      }
+
+      function getShortShiftCode(shift) {
+        if (shift.type === 's1') return 'S1';
+        if (shift.type === 's2') return 'S2';
+        if (shift.type === 's3') return 'S3';
+        if (shift.type === 'ls') return 'LS';
+        if (shift.type === 'off') return 'OFF';
+        return '?';
+      }
+
+      function getWeekData(weekOffset) {
+        var start = new Date(BASE_MONDAY.getFullYear(), BASE_MONDAY.getMonth(), BASE_MONDAY.getDate() + weekOffset * 7);
+        var list = [];
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+          list.push({
+            date: d,
+            iso: toIsoDate(d),
+            day: DAY_NAMES[i],
+            num: d.getDate(),
+            mon: MONTH_SHORT[d.getMonth()],
+            A: getShiftByRoleAndDay(getRoleIndex('A', weekOffset), i),
+            B: getShiftByRoleAndDay(getRoleIndex('B', weekOffset), i),
+            C: getShiftByRoleAndDay(getRoleIndex('C', weekOffset), i)
+          });
+        }
+        return list;
+      }
+
+      function getWeekHeaderMeta(data, weekOffset) {
+        var first = data[0];
+        var last = data[6];
+        var range = first.num + ' ' + first.mon + ' – ' + last.num + ' ' + last.mon + ' ' + last.date.getFullYear();
+        var cycle = Math.floor(weekOffset / 3) + 1;
+        var weekInCycle = ((weekOffset % 3) + 3) % 3 + 1;
+        return { range: range, cycle: 'Siklus ' + cycle + ' \u2022 Minggu ' + weekInCycle };
+      }
+
+      function renderMyTab() {
+        var data = getWeekData(state.weekOffset);
+        var meta = getWeekHeaderMeta(data, state.weekOffset);
+        document.getElementById('week-range-label').textContent = meta.range;
+        document.getElementById('week-cycle-label').textContent = meta.cycle;
+
+        var g = state.selectedGroup;
+        var roleIdx = getRoleIndex(g, state.weekOffset);
+        var corrBar = document.getElementById('correction-bar');
+        var corrBtn = document.getElementById('btn-toggle-correction');
+        corrBar.style.display = (roleIdx === 2) ? 'flex' : 'none';
+        corrBtn.textContent = state.correctionMode ? 'ON' : 'OFF';
+        corrBtn.classList.toggle('on', state.correctionMode);
+
+        var workCount = 0;
+        var longCount = 0;
+        var offCount = 0;
+        data.forEach(function (d) {
+          var item = d[g];
+          if (item.type === 'off') offCount++;
+          else if (item.type === 'ls') { workCount++; longCount++; }
+          else if (item.type !== 'tbd') workCount++;
+        });
+        document.getElementById('sum-work').textContent = workCount;
+        document.getElementById('sum-long').textContent = longCount;
+        document.getElementById('sum-off').textContent = offCount;
+
+        var listEl = document.getElementById('schedule-list');
+        var html = '';
+        data.forEach(function (d, idx) {
+          var item = d[g];
+          var isToday = (d.iso === state.todayIso);
+          var holidayName = HOLIDAYS[d.iso] || '';
+          var isRed = (idx === 6) || Boolean(holidayName);
+          var noteData = state.notes[d.iso];
+          var hasNote = noteData && (noteData.text || noteData.photo);
+          html +=
+            '<article class="day-card' + (isToday ? ' today' : '') + '" data-open-date="' + d.iso + '">' +
+              '<div class="day-left">' +
+                '<div class="date-box' + (isRed ? ' is-red' : '') + '">' +
+                  '<span class="date-num">' + d.num + '</span>' +
+                  '<span class="date-mon">' + d.mon + '</span>' +
+                '</div>' +
+                '<div class="day-info">' +
+                  '<div class="day-title-row">' +
+                    '<span class="day-name' + (isRed ? ' is-red' : '') + '">' + d.day + '</span>' +
+                    (isToday ? '<span class="today-tag">HARI INI</span>' : '') +
+                  '</div>' +
+                  '<div class="day-time">' + item.time + '</div>' +
+                  (holidayName ? '<div class="holiday-tag">&#128197; ' + holidayName + '</div>' : '') +
+                  (hasNote ? '<div class="note-indicator">&#128221; ' + (noteData.photo ? 'Ada Note &amp; Foto SPL' : 'Ada Note Lembur') + '</div>' : '') +
+                  (item.note ? '<div class="day-note">' + item.note + '</div>' : '') +
+                '</div>' +
+              '</div>' +
+              '<span class="badge badge-' + item.type + '">' + item.label + '</span>' +
+            '</article>';
+        });
+        listEl.innerHTML = html;
+
+        listEl.querySelectorAll('.day-card[data-open-date]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var iso = card.getAttribute('data-open-date');
+            var dt = parseIsoDate(iso);
+            state.selectedDateIso = iso;
+            state.calYear = dt.getFullYear();
+            state.calMonth = dt.getMonth();
+            switchTab('month');
+            var detailEl = document.getElementById('day-detail-card');
+            if (detailEl && detailEl.scrollIntoView) {
+              detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        });
+      }
+
+      function renderAllTab() {
+        var data = getWeekData(state.weekOffset);
+        var meta = getWeekHeaderMeta(data, state.weekOffset);
+        document.getElementById('all-week-range').textContent = meta.range;
+        document.getElementById('all-week-cycle').textContent = meta.cycle;
+
+        var tbody = document.getElementById('all-table-body');
+        var html = '';
+        data.forEach(function (d, idx) {
+          var holidayName = HOLIDAYS[d.iso] || '';
+          var isRed = (idx === 6) || Boolean(holidayName);
+          html +=
+            '<tr>' +
+              '<td class="date-col' + (isRed ? ' is-red' : '') + '">' + d.day.slice(0, 3) + ', ' + d.num + ' ' + d.mon + '</td>' +
+              '<td><span class="badge badge-' + d.A.type + ' badge-sm">' + getShortShiftCode(d.A) + '</span></td>' +
+              '<td><span class="badge badge-' + d.B.type + ' badge-sm">' + getShortShiftCode(d.B) + '</span></td>' +
+              '<td><span class="badge badge-' + d.C.type + ' badge-sm">' + getShortShiftCode(d.C) + '</span></td>' +
+            '</tr>';
+        });
+        tbody.innerHTML = html;
+      }
+
+      function renderDayDetail(iso) {
+        var container = document.getElementById('day-detail-card');
+        if (!container) return;
+        var d = parseIsoDate(iso);
+        var dayIdx = (d.getDay() + 6) % 7;
+        var holidayName = HOLIDAYS[iso] || '';
+        var isSunday = (dayIdx === 6);
+        var isRed = isSunday || Boolean(holidayName);
+        var dateLabel = DAY_NAMES[dayIdx] + ', ' + d.getDate() + ' ' + MONTH_FULL[d.getMonth()] + ' ' + d.getFullYear();
+
+        var sA = getShiftForDate(d, 'A');
+        var sB = getShiftForDate(d, 'B');
+        var sC = getShiftForDate(d, 'C');
+
+        var noteObj = state.notes[iso] || { text: '', photo: '' };
+        var hasSaved = Boolean(noteObj.text || noteObj.photo);
+
+        var holidayHtml = '';
+        if (holidayName) {
+          holidayHtml =
+            '<div class="detail-holiday-box">' +
+              '<div class="detail-holiday-title">Tanggal Merah &bull; Hari Libur Nasional</div>' +
+              '<div class="detail-holiday-name">' + holidayName + '</div>' +
+            '</div>';
+        } else if (isSunday) {
+          holidayHtml =
+            '<div class="detail-holiday-box">' +
+              '<div class="detail-holiday-title">Tanggal Merah</div>' +
+              '<div class="detail-holiday-name">Hari Minggu</div>' +
+            '</div>';
+        }
+
+        var safeNoteText = String(noteObj.text || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+        container.innerHTML =
+          '<div class="detail-head">' +
+            '<div class="detail-date-title"' + (isRed ? ' style="color:#F87171;"' : '') + '>' + dateLabel + '</div>' +
+            (iso === state.todayIso ? '<span class="today-tag">HARI INI</span>' : '') +
+          '</div>' +
+          holidayHtml +
+          '<div class="detail-rows">' +
+            '<div class="detail-row">' +
+              '<div><div class="detail-group-name">Group A</div><div class="detail-group-time">' + sA.time + '</div></div>' +
+              '<span class="badge badge-' + sA.type + ' badge-sm">' + sA.label + '</span>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div><div class="detail-group-name">Group B</div><div class="detail-group-time">' + sB.time + '</div></div>' +
+              '<span class="badge badge-' + sB.type + ' badge-sm">' + sB.label + '</span>' +
+            '</div>' +
+            '<div class="detail-row">' +
+              '<div><div class="detail-group-name">Group C</div><div class="detail-group-time">' + sC.time + '</div></div>' +
+              '<span class="badge badge-' + sC.type + ' badge-sm">' + sC.label + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="note-box">' +
+            '<div class="note-box-head">' +
+              '<span>&#128221; Catatan Lembur &amp; Foto SPL</span>' +
+              (hasSaved ? '<span class="note-saved-badge">Tersimpan</span>' : '') +
+            '</div>' +
+            '<textarea id="note-textarea" class="note-textarea" placeholder="Contoh: Lembur 4 jam (15:00-19:00), mesin line 2...">' + safeNoteText + '</textarea>' +
+            (noteObj.photo
+              ? '<div class="spl-preview-wrap">' +
+                  '<img id="spl-preview-img" class="spl-preview-img" src="' + noteObj.photo + '" alt="Foto Dokumen SPL" />' +
+                  '<button type="button" id="btn-remove-spl" class="spl-remove-btn">Hapus Foto</button>' +
+                '</div>'
+              : '') +
+            '<div class="note-actions">' +
+              '<label class="btn-spl-upload" for="input-spl-photo">' +
+                '&#128247; ' + (noteObj.photo ? 'Ganti Foto SPL' : 'Foto / Upload SPL') +
+              '</label>' +
+              '<input id="input-spl-photo" type="file" accept="image/*" capture="environment" style="display:none;" />' +
+              '<button type="button" id="btn-save-note" class="btn-note-save">Simpan</button>' +
+            '</div>' +
+          '</div>';
+
+        var saveBtn = document.getElementById('btn-save-note');
+        var textArea = document.getElementById('note-textarea');
+        if (saveBtn && textArea) {
+          saveBtn.addEventListener('click', function () {
+            var val = textArea.value.trim();
+            var existing = state.notes[iso] || { text: '', photo: '' };
+            if (!val && !existing.photo) {
+              delete state.notes[iso];
+            } else {
+              state.notes[iso] = { text: val, photo: existing.photo || '' };
+            }
+            if (persistNotes()) {
+              showToast('Catatan lembur disimpan');
+              renderMyTab();
+              renderMonthTab();
+            }
+          });
+        }
+
+        var fileInput = document.getElementById('input-spl-photo');
+        if (fileInput) {
+          fileInput.addEventListener('change', function (evt) {
+            var file = evt.target.files && evt.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (loadEvt) {
+              var dataUrl = loadEvt.target.result;
+              var curText = textArea ? textArea.value.trim() : ((state.notes[iso] && state.notes[iso].text) || '');
+              state.notes[iso] = { text: curText, photo: dataUrl };
+              if (persistNotes()) {
+                showToast('Foto SPL berhasil dilampirkan');
+                renderMyTab();
+                renderMonthTab();
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        var removeBtn = document.getElementById('btn-remove-spl');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', function () {
+            var curText = textArea ? textArea.value.trim() : '';
+            if (!curText) {
+              delete state.notes[iso];
+            } else {
+              state.notes[iso] = { text: curText, photo: '' };
+            }
+            persistNotes();
+            showToast('Foto SPL dihapus');
+            renderMyTab();
+            renderMonthTab();
+          });
+        }
+
+        var previewImg = document.getElementById('spl-preview-img');
+        if (previewImg) {
+          previewImg.addEventListener('click', function () {
+            var modal = document.getElementById('img-modal');
+            var modalSrc = document.getElementById('img-modal-src');
+            if (modal && modalSrc) {
+              modalSrc.src = noteObj.photo;
+              modal.classList.add('show');
+            }
+          });
+        }
+      }
+
+      function renderMonthTab() {
+        var year = state.calYear;
+        var month = state.calMonth;
+        document.getElementById('month-title-label').textContent = MONTH_FULL[month] + ' ' + year;
+
+        var firstDay = new Date(year, month, 1);
+        var startOffset = (firstDay.getDay() + 6) % 7;
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        var g = state.selectedGroup;
+
+        var grid = document.getElementById('calendar-grid');
+        var html = '';
+        for (var b = 0; b < startOffset; b++) {
+          html += '<div class="cal-empty"></div>';
+        }
+
+        var monthHolidays = [];
+        for (var day = 1; day <= daysInMonth; day++) {
+          var dObj = new Date(year, month, day);
+          var iso = toIsoDate(dObj);
+          var isSunday = (dObj.getDay() === 0);
+          var holidayName = HOLIDAYS[iso] || '';
+          var isRed = isSunday || Boolean(holidayName);
+          var isToday = (iso === state.todayIso);
+          var isSelected = (iso === state.selectedDateIso);
+          var shift = getShiftForDate(dObj, g);
+          var code = getShortShiftCode(shift);
+          var noteEntry = state.notes[iso];
+          var hasNoteDot = noteEntry && (noteEntry.text || noteEntry.photo);
+
+          if (holidayName) {
+            monthHolidays.push({
+              iso: iso,
+              day: day,
+              dayName: DAY_NAMES[(dObj.getDay() + 6) % 7],
+              name: holidayName
+            });
+          }
+
+          var cls = 'cal-cell';
+          if (isRed) cls += ' is-red';
+          if (holidayName) cls += ' is-holiday';
+          if (isToday) cls += ' is-today';
+          if (isSelected) cls += ' is-selected';
+
+          html +=
+            '<button type="button" class="' + cls + '" data-iso="' + iso + '">' +
+              (hasNoteDot ? '<span class="cal-note-dot" title="Ada Catatan / Foto SPL"></span>' : '') +
+              (holidayName ? '<span class="cal-holiday-dot" title="' + holidayName + '"></span>' : '') +
+              '<span class="cal-day-num">' + day + '</span>' +
+              '<span class="cal-code ' + shift.type + '">' + code + '</span>' +
+            '</button>';
+        }
+        grid.innerHTML = html;
+
+        grid.querySelectorAll('.cal-cell[data-iso]').forEach(function (cell) {
+          cell.addEventListener('click', function () {
+            state.selectedDateIso = cell.getAttribute('data-iso');
+            renderMonthTab();
+          });
+        });
+
+        var hListEl = document.getElementById('month-holiday-list');
+        if (monthHolidays.length === 0) {
+          hListEl.innerHTML = '<div class="info-text">Tidak ada hari libur nasional pada bulan ini.</div>';
+        } else {
+          hListEl.innerHTML = monthHolidays.map(function (h) {
+            return '<div class="holiday-item"><span class="holiday-item-date">' + h.day + ' ' + MONTH_SHORT[month] + '</span><span>' + h.name + '</span></div>';
+          }).join('');
+        }
+
+        renderDayDetail(state.selectedDateIso);
+      }
+
+      function copyToWhatsApp() {
+        var data = getWeekData(state.weekOffset);
+        var meta = getWeekHeaderMeta(data, state.weekOffset);
+        var lines = [
+          '*PT SUPERNOVA GROUP*',
+          'Jadwal Shift Kerja (' + meta.range + ')',
+          meta.cycle,
+          ''
+        ];
+        data.forEach(function (d) {
+          var h = HOLIDAYS[d.iso] ? ' [' + HOLIDAYS[d.iso] + ']' : '';
+          lines.push(d.day + ', ' + d.num + ' ' + d.mon + h);
+          lines.push('  A: ' + d.A.label + ' (' + d.A.time + ')');
+          lines.push('  B: ' + d.B.label + ' (' + d.B.time + ')');
+          lines.push('  C: ' + d.C.label + ' (' + d.C.time + ')');
+        });
+        var text = lines.join('\n');
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Jadwal disalin untuk WhatsApp');
+        } catch (e) {
+          showToast('Gagal menyalin teks');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+        });
+        if (tabName === 'my') renderMyTab();
+        if (tabName === 'all') renderAllTab();
+        if (tabName === 'month') renderMonthTab();
+      }
+
+      function syncGroupPills() {
+        document.querySelectorAll('.pill-btn[data-group]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-group') === state.selectedGroup);
+        });
+        document.querySelectorAll('.pill-btn[data-mgroup]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-mgroup') === state.selectedGroup);
+        });
+      }
+
+      function updateClock() {
+        var now = new Date();
+        var el = document.getElementById('live-clock');
+        if (el) el.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      }
+
+      function init() {
+        document.querySelectorAll('.nav-btn[data-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        document.querySelectorAll('.pill-btn[data-group]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedGroup = btn.getAttribute('data-group');
+            syncGroupPills();
+            renderMyTab();
+            renderMonthTab();
+          });
+        });
+
+        document.querySelectorAll('.pill-btn[data-mgroup]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedGroup = btn.getAttribute('data-mgroup');
+            syncGroupPills();
+            renderMyTab();
+            renderMonthTab();
+          });
+        });
+
+        document.getElementById('btn-toggle-correction').addEventListener('click', function () {
+          state.correctionMode = !state.correctionMode;
+          renderMyTab();
+          renderAllTab();
+          renderMonthTab();
+        });
+
+        document.getElementById('btn-prev-week').addEventListener('click', function () { state.weekOffset--; renderMyTab(); renderAllTab(); });
+        document.getElementById('btn-next-week').addEventListener('click', function () { state.weekOffset++; renderMyTab(); renderAllTab(); });
+        document.getElementById('btn-all-prev-week').addEventListener('click', function () { state.weekOffset--; renderMyTab(); renderAllTab(); });
+        document.getElementById('btn-all-next-week').addEventListener('click', function () { state.weekOffset++; renderMyTab(); renderAllTab(); });
+
+        document.getElementById('btn-prev-month').addEventListener('click', function () {
+          state.calMonth--;
+          if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+          renderMonthTab();
+        });
+        document.getElementById('btn-next-month').addEventListener('click', function () {
+          state.calMonth++;
+          if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+          renderMonthTab();
+        });
+
+        var copyBtn = document.getElementById('btn-copy-wa');
+        if (copyBtn) copyBtn.addEventListener('click', copyToWhatsApp);
+
+        var closeModalBtn = document.getElementById('btn-close-modal');
+        var imgModal = document.getElementById('img-modal');
+        if (closeModalBtn && imgModal) {
+          closeModalBtn.addEventListener('click', function () { imgModal.classList.remove('show'); });
+          imgModal.addEventListener('click', function (e) {
+            if (e.target === imgModal) imgModal.classList.remove('show');
+          });
+        }
+
+        updateClock();
+        setInterval(updateClock, 30000);
+        renderMyTab();
+        renderAllTab();
+        renderMonthTab();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
