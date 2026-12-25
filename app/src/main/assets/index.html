@@ -1237,6 +1237,7 @@
       'use strict';
 
       var NOTES_STORAGE_KEY = 'supernova_shift_notes_v1';
+      var PREFS_STORAGE_KEY = 'supernova_shift_prefs_v1';
       var DAY_NAMES = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
       var MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
       var MONTH_FULL = [
@@ -1272,15 +1273,41 @@
         }
       }
 
+      function loadPrefs() {
+        try {
+          var raw = localStorage.getItem(PREFS_STORAGE_KEY);
+          var parsed = raw ? JSON.parse(raw) : {};
+          return {
+            selectedGroup: (parsed.selectedGroup === 'A' || parsed.selectedGroup === 'B' || parsed.selectedGroup === 'C') ? parsed.selectedGroup : 'A',
+            correctionMode: Boolean(parsed.correctionMode)
+          };
+        } catch (e) {
+          return { selectedGroup: 'A', correctionMode: false };
+        }
+      }
+
+      function persistPrefs() {
+        try {
+          localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
+            selectedGroup: state.selectedGroup,
+            correctionMode: state.correctionMode
+          }));
+        } catch (e) {
+          // Abaikan jika penyimpanan tidak tersedia
+        }
+      }
+
+      var savedPrefs = loadPrefs();
+      var todayDate = new Date();
       var state = {
         activeTab: 'my',
-        selectedGroup: 'A',
-        correctionMode: false,
+        selectedGroup: savedPrefs.selectedGroup,
+        correctionMode: savedPrefs.correctionMode,
         weekOffset: 0,
-        todayIso: '2026-12-23',
-        calYear: 2026,
-        calMonth: 11,
-        selectedDateIso: '2026-12-23',
+        todayIso: toIsoDate(todayDate),
+        calYear: todayDate.getFullYear(),
+        calMonth: todayDate.getMonth(),
+        selectedDateIso: toIsoDate(todayDate),
         notes: loadNotes()
       };
 
@@ -1316,7 +1343,7 @@
       }
 
       function parseIsoDate(iso) {
-        var parts = String(iso || '2026-12-23').split('-');
+        var parts = String(iso || toIsoDate(new Date())).split('-');
         return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
       }
 
@@ -1571,7 +1598,7 @@
               '<label class="btn-spl-upload" for="input-spl-photo">' +
                 '&#128247; ' + (noteObj.photo ? 'Ganti Foto SPL' : 'Foto / Upload SPL') +
               '</label>' +
-              '<input id="input-spl-photo" type="file" accept="image/*" capture="environment" style="display:none;" />' +
+              '<input id="input-spl-photo" type="file" accept="image/*" style="display:none;" />' +
               '<button type="button" id="btn-save-note" class="btn-note-save">Simpan</button>' +
             '</div>' +
           '</div>';
@@ -1600,18 +1627,37 @@
           fileInput.addEventListener('change', function (evt) {
             var file = evt.target.files && evt.target.files[0];
             if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function (loadEvt) {
-              var dataUrl = loadEvt.target.result;
-              var curText = textArea ? textArea.value.trim() : ((state.notes[iso] && state.notes[iso].text) || '');
-              state.notes[iso] = { text: curText, photo: dataUrl };
-              if (persistNotes()) {
-                showToast('Foto SPL berhasil dilampirkan');
-                renderMyTab();
-                renderMonthTab();
+            var objUrl = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var ratio = Math.min(1, 1280 / Math.max(img.width, img.height));
+                var canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.width * ratio));
+                canvas.height = Math.max(1, Math.round(img.height * ratio));
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                var dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+                var curText = textArea ? textArea.value.trim() : ((state.notes[iso] && state.notes[iso].text) || '');
+                var old = state.notes[iso];
+                state.notes[iso] = { text: curText, photo: dataUrl };
+                if (persistNotes()) {
+                  showToast('Foto SPL berhasil dilampirkan');
+                  renderMyTab();
+                  renderMonthTab();
+                } else if (old) {
+                  state.notes[iso] = old;
+                } else {
+                  delete state.notes[iso];
+                }
+              } finally {
+                URL.revokeObjectURL(objUrl);
               }
             };
-            reader.readAsDataURL(file);
+            img.onerror = function () {
+              URL.revokeObjectURL(objUrl);
+              showToast('Gagal membaca file foto');
+            };
+            img.src = objUrl;
           });
         }
 
@@ -1735,19 +1781,28 @@
           lines.push('  C: ' + d.C.label + ' (' + d.C.time + ')');
         });
         var text = lines.join('\n');
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Jadwal disalin untuk WhatsApp');
-        } catch (e) {
-          showToast('Gagal menyalin teks');
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Jadwal disalin untuk WhatsApp');
+          } catch (e) {
+            showToast('Gagal menyalin teks');
+          }
+          document.body.removeChild(ta);
         }
-        document.body.removeChild(ta);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Jadwal disalin untuk WhatsApp');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
       }
 
       function switchTab(tabName) {
@@ -1779,6 +1834,9 @@
       }
 
       function init() {
+        state.weekOffset = getWeekOffsetForDate(new Date());
+        syncGroupPills();
+
         document.querySelectorAll('.nav-btn[data-tab]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             switchTab(btn.getAttribute('data-tab'));
@@ -1788,6 +1846,7 @@
         document.querySelectorAll('.pill-btn[data-group]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.selectedGroup = btn.getAttribute('data-group');
+            persistPrefs();
             syncGroupPills();
             renderMyTab();
             renderMonthTab();
@@ -1797,6 +1856,7 @@
         document.querySelectorAll('.pill-btn[data-mgroup]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.selectedGroup = btn.getAttribute('data-mgroup');
+            persistPrefs();
             syncGroupPills();
             renderMyTab();
             renderMonthTab();
@@ -1805,6 +1865,7 @@
 
         document.getElementById('btn-toggle-correction').addEventListener('click', function () {
           state.correctionMode = !state.correctionMode;
+          persistPrefs();
           renderMyTab();
           renderAllTab();
           renderMonthTab();

@@ -25,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WebView web = new WebView(this);
+        web.setBackgroundColor(0xFF020617);
         setContentView(web);
 
         ViewCompat.setOnApplyWindowInsetsListener(web, (v, insets) -> {
